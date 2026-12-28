@@ -107,7 +107,7 @@ class Memory:
             direction = action.get("direction")
 
             if direction:
-                if status == "failed":
+                if outcome.get("reason") == "door_locked":
                     fact = f"{direction} door from {location} is locked"
                 elif status == "success":
                     fact = f"{direction} door from {location} is open"
@@ -124,6 +124,7 @@ class Memory:
                             and belief.fact != fact
                         ):
                             belief.status = "contradicted"
+                            belief.counterexamples.append(source)
 
                     self.beliefs.append(Belief(
                         fact=fact,
@@ -141,9 +142,8 @@ class Memory:
         locations = []
 
         for event in self.events:
-            if event.get("outcome", {}).get("status") == "success":
-                location = event.get("arrived_at")
-
+            # The room the robot was in, then the room it ended up in.
+            for location in (event.get("location_id"), event.get("arrived_at")):
                 if location and location not in locations:
                     locations.append(location)
 
@@ -158,7 +158,14 @@ class Memory:
         if not matching:
             return None
 
-        return max(matching, key=lambda e: e["step"])["step"]
+        latest = max(matching, key=lambda e: e["step"])
+
+        return {
+            "location_id": location_id,
+            "step": latest["step"],
+            "source": f"current_run_step_{latest['step']}",
+            "observed": latest.get("observed", [])
+        }
 
     def failed_actions(self):
         failures = []
@@ -176,18 +183,19 @@ class Memory:
         return failures
 
     def get_start_information(self):
-        route = []
+        if not self.events:
+            return {"start": None, "route": []}
 
+        # The run begins in the room of the first event.
+        start = self.events[0].get("location_id")
+        route = [start]
+
+        # Only a move that changed rooms adds to the route.
         for event in self.events:
-            if event.get("outcome", {}).get("status") == "success":
-                destination = event.get("arrived_at")
+            destination = event.get("arrived_at")
 
-                if destination and (
-                    not route or route[-1] != destination
-                ):
-                    route.append(destination)
-
-        start = route[0] if route else None
+            if destination and destination != event.get("location_id"):
+                route.append(destination)
 
         return {
             "start": start,
@@ -219,23 +227,28 @@ class Memory:
         conflicts = []
 
         for experience, score in prior_matches:
-            for event in experience.get("events", []):
+            direction = experience["action"].get("direction")
+            if not direction or experience["outcome"] != "success":
+                continue
+
+            # The newest belief about this door that is still current.
+            current = None
+            for belief in self.beliefs:
                 if (
-                    event.get("action", {}).get("direction") == "N"
-                    and event.get("outcome", {}).get("status") == "success"
+                    belief.kind == "door"
+                    and belief.location == location
+                    and belief.fact.startswith(f"{direction} door")
+                    and belief.status == "known"
                 ):
-                    for failure in self.failed_actions():
-                        if (
-                            failure["location_id"] == location
-                            and failure["direction"] == "N"
-                        ):
-                            conflicts.append({
-                                "prior_source": experience.get("id"),
-                                "prior_claim": "North movement succeeded",
-                                "current_source": f"step_{failure['step']}",
-                                "current_evidence": "North movement failed",
-                                "reason": failure["reason"]
-                            })
+                    current = belief
+
+            if current and current.fact.endswith("locked"):
+                conflicts.append({
+                    "prior_source": experience["id"],
+                    "prior_claim": experience["lesson"],
+                    "current_source": current.source,
+                    "current_evidence": current.fact
+                })
 
         # Find unknown information.
         unknowns = []
@@ -243,6 +256,25 @@ class Memory:
         if not current_beliefs:
             unknowns.append(
                 f"No current-run evidence available for {location}"
+            )
+
+        # Exits seen here: from this observation and from earlier EXPLOREs.
+        exits = set()
+        for item in current_observation.get("exits", []):
+            exits.add(item if isinstance(item, str) else item["direction"])
+        for event in self.events:
+            if event.get("location_id") == location:
+                exits.update(event.get("outcome", {}).get("glimpses", {}))
+
+        # Exits the robot has tried from this room.
+        tried = {
+            event["action"].get("direction") for event in self.events
+            if event.get("location_id") == location
+        }
+
+        for direction in sorted(exits - tried):
+            unknowns.append(
+                f"{direction} exit from {location} has not been tried"
             )
 
         return {

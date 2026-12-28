@@ -121,8 +121,24 @@
         "counterexamples": []
       }
     ],
-    "conflicts": [],
-    "unknowns": []
+    "conflicts": [
+      {
+        "prior_source": "exp_001",
+        "prior_claim": "Going north from the first hallway led to a second hallway with more rooms.",
+        "current_source": "current_run_step_4",
+        "current_evidence": "N door from L1 is locked"
+      },
+      {
+        "prior_source": "exp_010",
+        "prior_claim": "The north door of the hallway was open on a later day.",
+        "current_source": "current_run_step_4",
+        "current_evidence": "N door from L1 is locked"
+      }
+    ],
+    "unknowns": [
+      "E exit from L1 has not been tried",
+      "S exit from L1 has not been tried"
+    ]
   },
   "status": "ok",
   "note": ""

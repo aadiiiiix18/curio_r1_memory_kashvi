@@ -38,7 +38,9 @@
         "supporting": [
           "current_run_step_2"
         ],
-        "counterexamples": []
+        "counterexamples": [
+          "current_run_step_6"
+        ]
       },
       {
         "fact": "plant observed at L1",
@@ -94,7 +96,9 @@
         "supporting": [
           "current_run_step_6"
         ],
-        "counterexamples": []
+        "counterexamples": [
+          "current_run_step_9"
+        ]
       },
       {
         "fact": "plant observed at L1",

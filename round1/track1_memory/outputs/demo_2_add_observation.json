@@ -17,7 +17,17 @@
     },
     "arrived_at": "L1"
   },
-  "output": 12,
+  "output": {
+    "location_id": "L1",
+    "step": 12,
+    "source": "current_run_step_12",
+    "observed": [
+      {
+        "label": "plant",
+        "attributes": {}
+      }
+    ]
+  },
   "status": "ok",
   "note": ""
 }

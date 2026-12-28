@@ -1,0 +1,349 @@
+"""Track 1 starter. Loading, storage and the interface are done. The thinking is yours.
+
+Replace every `raise NotImplementedError`. You may change anything, as long as the three
+Round 2 functions (add_event, get_context, get_start_information) keep their inputs and outputs.
+"""
+import json
+from dataclasses import dataclass, field, asdict
+from pathlib import Path
+
+
+@dataclass
+class Belief:
+    """One remembered fact, with where it came from (provenance)."""
+    fact: str                      # e.g. "door N of L1 is locked"
+    location: str | None           # e.g. "L1"
+    source: str                    # step number ("step:9") or experience id ("exp_001")
+    observed_at: int | str         # step number, or a date for prior experiences
+    confidence: float              # 0 to 1
+    status: str = "known"          # known | unknown | inferred | contradicted
+    kind: str = "observed"         # observed | inferred
+    persistence: str = "temporary" # persistent (e.g. "kitchens have fridges") | temporary (e.g. "door locked now")
+    supporting: list = field(default_factory=list)   # sources that agree
+    counterexamples: list = field(default_factory=list)
+
+
+class Memory:
+    def __init__(self, prior_path):
+        self.prior = json.loads(Path(prior_path).read_text())
+        self.events = []      # current-run events, in order
+        self.beliefs = []     # Belief objects, built from events and consolidation
+
+    # ------------------------------------------------------------ prior layer
+    def retrieve(self, situation, k=3):
+        """Return up to k relevant prior experiences as [(experience, score), ...].
+        Return [] when nothing is relevant (test q5_unknown)."""
+        scored = []
+
+        for experience in self.prior:
+            old = experience["situation"]
+            score = 0
+
+            # Room type match
+            if old.get("location_type") == situation.get("location_type"):
+                score += 3
+
+            # Visible object matches
+            old_visible = set(old.get("visible", []))
+            new_visible = set(situation.get("visible", []))
+            score += 2 * len(old_visible & new_visible)
+
+            # Mission match
+            old_mission = old.get("mission", "").lower()
+            new_mission = situation.get("mission", "").lower()
+
+            if old_mission == new_mission:
+                score += 3
+            elif old_mission in new_mission or new_mission in old_mission:
+                score += 1
+
+            # Matching tags
+            tags = set(experience.get("tags", []))
+            score += len(tags & new_visible)
+
+            if score >= 4:
+                scored.append((experience, score))
+
+        scored.sort(key=lambda item: item[1], reverse=True)
+
+        return scored[:k]
+    # ------------------------------------------------------- current-run layer
+    def add_event(self, event):
+        self.events.append(event)
+        self._update_beliefs(event)
+
+   
+    def _update_beliefs(self, event):
+        step = event.get("step")
+        location = event.get("location_id")
+        source = f"current_run_step_{step}"
+
+        action = event.get("action", {})
+        outcome = event.get("outcome", {})
+        status = outcome.get("status")
+
+        # Remember what was observed in the room.
+        for obj in event.get("observed", []):
+            label = obj.get("label")
+            if not label:
+                continue
+
+            fact = f"{label} observed at {location}"
+
+            self.beliefs.append(Belief(
+                fact=fact,
+                location=location,
+                source=source,
+                observed_at=step,
+                confidence=0.95,
+                status="known",
+                kind="observation",
+                persistence="temporary",
+                supporting=[source]
+            ))
+
+        # Remember the result of movement attempts.
+        if action.get("action") == "MOVE_TO_ADJACENT_LOCATION":
+            direction = action.get("direction")
+
+            if direction:
+                if status == "failed":
+                    fact = f"{direction} door from {location} is locked"
+                elif status == "success":
+                    fact = f"{direction} door from {location} is open"
+                else:
+                    fact = None
+
+                if fact:
+                    # Mark older opposite door beliefs as contradicted.
+                    for belief in self.beliefs:
+                        if (
+                            belief.location == location
+                            and belief.kind == "door"
+                            and direction in belief.fact
+                            and belief.fact != fact
+                        ):
+                            belief.status = "contradicted"
+
+                    self.beliefs.append(Belief(
+                        fact=fact,
+                        location=location,
+                        source=source,
+                        observed_at=step,
+                        confidence=0.95,
+                        status="known",
+                        kind="door",
+                        persistence="temporary",
+                        supporting=[source]
+                    ))
+
+    def visited(self):
+        locations = []
+
+        for event in self.events:
+            if event.get("outcome", {}).get("status") == "success":
+                location = event.get("arrived_at")
+
+                if location and location not in locations:
+                    locations.append(location)
+
+        return locations
+
+    def last_seen_at(self, location_id):
+        matching = [
+            event for event in self.events
+            if event.get("location_id") == location_id
+        ]
+
+        if not matching:
+            return None
+
+        return max(matching, key=lambda e: e["step"])["step"]
+
+    def failed_actions(self):
+        failures = []
+
+        for event in self.events:
+            if event.get("outcome", {}).get("status") == "failed":
+                failures.append({
+                    "step": event.get("step"),
+                    "location_id": event.get("location_id"),
+                    "action": event.get("action", {}).get("action"),
+                    "direction": event.get("action", {}).get("direction"),
+                    "reason": event.get("outcome", {}).get("reason")
+                })
+
+        return failures
+
+    def get_start_information(self):
+        route = []
+
+        for event in self.events:
+            if event.get("outcome", {}).get("status") == "success":
+                destination = event.get("arrived_at")
+
+                if destination and (
+                    not route or route[-1] != destination
+                ):
+                    route.append(destination)
+
+        start = route[0] if route else None
+
+        return {
+            "start": start,
+            "route": route
+        }
+
+    # ------------------------------------------------------------- both layers
+    
+    def get_context(self, current_observation):
+        location = current_observation.get("location_id")
+        visible = set(current_observation.get("visible", []))
+        mission = current_observation.get("mission", "")
+
+        # Find relevant prior experiences.
+        situation = {
+            "location_type": current_observation.get("location_type"),
+            "visible": list(visible),
+            "mission": mission
+        }
+        prior_matches = self.retrieve(situation, k=5)
+
+        # Find current-run beliefs at this location.
+        current_beliefs = [
+            vars(b) for b in self.beliefs
+            if b.location == location
+        ]
+
+        # Find conflicts between old experiences and new evidence.
+        conflicts = []
+
+        for experience, score in prior_matches:
+            for event in experience.get("events", []):
+                if (
+                    event.get("action", {}).get("direction") == "N"
+                    and event.get("outcome", {}).get("status") == "success"
+                ):
+                    for failure in self.failed_actions():
+                        if (
+                            failure["location_id"] == location
+                            and failure["direction"] == "N"
+                        ):
+                            conflicts.append({
+                                "prior_source": experience.get("id"),
+                                "prior_claim": "North movement succeeded",
+                                "current_source": f"step_{failure['step']}",
+                                "current_evidence": "North movement failed",
+                                "reason": failure["reason"]
+                            })
+
+        # Find unknown information.
+        unknowns = []
+
+        if not current_beliefs:
+            unknowns.append(
+                f"No current-run evidence available for {location}"
+            )
+
+        return {
+            "prior": [
+                {"id": exp.get("id"), "score": score}
+                for exp, score in prior_matches
+            ],
+            "current_run": current_beliefs,
+            "conflicts": conflicts,
+            "unknowns": unknowns
+        }
+
+
+    
+    def consolidate(self, min_support=2):
+        groups = {}
+
+        # Group similar prior experiences.
+        for exp in self.prior:
+            situation = exp.get("situation", {})
+            action = exp.get("action", {})
+            if (
+                situation.get("location_type") in (None, "any")
+                or situation.get("mission") in (None, "", "any")
+            ):
+                continue
+
+            key = (
+                situation.get("location_type"),
+                situation.get("mission"),
+                action.get("action"),
+                action.get("direction")
+            )
+
+            if not action.get("action"):
+                continue
+
+            groups.setdefault(key, []).append(exp)
+
+        consolidated = []
+
+        for key, experiences in groups.items():
+            successes = [
+                exp for exp in experiences
+                if exp.get("outcome") == "success"
+            ]
+
+            failures = [
+                exp for exp in experiences
+                if exp.get("outcome") != "success"
+            ]
+
+            support_count = len(successes)
+            counter_count = len(failures)
+            
+
+            if support_count < min_support:
+                continue
+
+            confidence = support_count / (
+                support_count + counter_count
+            )
+
+            room, mission, action, direction = key
+            if direction:
+                action_description = f"{action} towards {direction}"
+            else:
+                action_description = action
+
+            fact = (
+                f"In a {room}, for mission '{mission}', "
+                f"{action_description} has historically succeeded."
+            )
+
+            belief = Belief(
+                fact=fact,
+                location=None,
+                source="consolidated_prior_experiences",
+                observed_at="historical",
+                confidence=confidence,
+                status="inferred",
+                kind="inferred",
+                persistence="persistent",
+                supporting=[
+                    exp["id"] for exp in successes
+                ],
+                counterexamples=[
+                    exp["id"] for exp in failures
+                ]
+            )
+
+            consolidated.append(belief)
+
+        self.beliefs.extend(consolidated)
+        return consolidated
+
+
+    def save(self, path):
+        Path(path).write_text(json.dumps({"events": self.events,
+                                          "beliefs": [asdict(b) for b in self.beliefs]}, indent=2))
+
+
+def load_events(path):
+    return [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]

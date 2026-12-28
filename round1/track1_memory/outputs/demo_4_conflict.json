@@ -1,0 +1,129 @@
+{
+  "demo": "4_conflict",
+  "input": {
+    "id": "q3_conflict",
+    "situation": {
+      "location_type": "hallway",
+      "visible": [
+        "plant",
+        "doorway"
+      ],
+      "mission": "find cup"
+    },
+    "note": "Prior exp_001 says go north. The current-run example shows north from L1 failed (door_locked)."
+  },
+  "output": {
+    "prior": [
+      {
+        "id": "exp_001",
+        "score": 10
+      },
+      {
+        "id": "exp_007",
+        "score": 8
+      },
+      {
+        "id": "exp_009",
+        "score": 8
+      },
+      {
+        "id": "exp_010",
+        "score": 8
+      },
+      {
+        "id": "exp_002",
+        "score": 6
+      }
+    ],
+    "current_run": [
+      {
+        "fact": "plant observed at L1",
+        "location": "L1",
+        "source": "current_run_step_3",
+        "observed_at": 3,
+        "confidence": 0.95,
+        "status": "known",
+        "kind": "observation",
+        "persistence": "temporary",
+        "supporting": [
+          "current_run_step_3"
+        ],
+        "counterexamples": []
+      },
+      {
+        "fact": "plant observed at L1",
+        "location": "L1",
+        "source": "current_run_step_4",
+        "observed_at": 4,
+        "confidence": 0.95,
+        "status": "known",
+        "kind": "observation",
+        "persistence": "temporary",
+        "supporting": [
+          "current_run_step_4"
+        ],
+        "counterexamples": []
+      },
+      {
+        "fact": "N door from L1 is locked",
+        "location": "L1",
+        "source": "current_run_step_4",
+        "observed_at": 4,
+        "confidence": 0.95,
+        "status": "known",
+        "kind": "door",
+        "persistence": "temporary",
+        "supporting": [
+          "current_run_step_4"
+        ],
+        "counterexamples": []
+      },
+      {
+        "fact": "plant observed at L1",
+        "location": "L1",
+        "source": "current_run_step_5",
+        "observed_at": 5,
+        "confidence": 0.95,
+        "status": "known",
+        "kind": "observation",
+        "persistence": "temporary",
+        "supporting": [
+          "current_run_step_5"
+        ],
+        "counterexamples": []
+      },
+      {
+        "fact": "W door from L1 is open",
+        "location": "L1",
+        "source": "current_run_step_5",
+        "observed_at": 5,
+        "confidence": 0.95,
+        "status": "known",
+        "kind": "door",
+        "persistence": "temporary",
+        "supporting": [
+          "current_run_step_5"
+        ],
+        "counterexamples": []
+      },
+      {
+        "fact": "plant observed at L1",
+        "location": "L1",
+        "source": "current_run_step_12",
+        "observed_at": 12,
+        "confidence": 0.95,
+        "status": "known",
+        "kind": "observation",
+        "persistence": "temporary",
+        "supporting": [
+          "current_run_step_12"
+        ],
+        "counterexamples": []
+      }
+    ],
+    "conflicts": [],
+    "unknowns": []
+  },
+  "status": "ok",
+  "note": ""
+}

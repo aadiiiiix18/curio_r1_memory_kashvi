@@ -1,0 +1,25 @@
+{
+  "demo": "8_consolidation",
+  "input": "all prior experiences + current run",
+  "output": [
+    {
+      "fact": "In a hallway, for mission 'find cup', MOVE_TO_ADJACENT_LOCATION towards N has historically succeeded.",
+      "location": null,
+      "source": "consolidated_prior_experiences",
+      "observed_at": "historical",
+      "confidence": 0.6666666666666666,
+      "status": "inferred",
+      "kind": "inferred",
+      "persistence": "persistent",
+      "supporting": [
+        "exp_001",
+        "exp_010"
+      ],
+      "counterexamples": [
+        "exp_009"
+      ]
+    }
+  ],
+  "status": "ok",
+  "note": ""
+}

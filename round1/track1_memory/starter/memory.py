@@ -47,7 +47,7 @@ class Memory:
             old_visible = set(old.get("visible", []))
             new_visible = set(situation.get("visible", []))
             for things in situation.get("glimpses", {}).values():
-            new_visible.update(things)
+                new_visible.update(things)
             score += 2 * len(old_visible & new_visible)
 
             # Mission match

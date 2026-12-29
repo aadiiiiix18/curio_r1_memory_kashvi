@@ -3,7 +3,7 @@
 **Track:** 01, Memory
 **Name:** Kashvi Pareek
 **Python:** 3.10 or newer
-**Screen recording:** TODO: paste the video link
+**Screen recording:** https://youtu.be/an2OkvB4XhY
 
 A memory for a robot exploring a house. It keeps notes from earlier houses apart from what happened in this run, and shows both when they disagree.
 
@@ -68,4 +68,4 @@ A question is correct when the first note returned is the expected one, or when 
 - Rooms are matched by exact name, so "corridor" and "hallway" don't match.
 - Each side of a door is remembered separately.
 - `get_context()` doesn't pass on things seen through doorways. `retrieve()` can use them.
-- Calling `consolidate()` twice stores the same lesson twice.
+- A match can be too weak: an unknown room that shares one object and the mission still returns a note.

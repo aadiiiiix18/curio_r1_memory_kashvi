@@ -6,9 +6,9 @@ TODO: check that every line is true for you, then delete this line.
 |---|---|---|
 | ChatGPT 6 | Setup help, and the first version of the memory functions, which I pasted in and ran | `memory.py` |
 | Claude Opus 5.6 | Explaining the brief, a practice course, reviewing and fixing the code, writing the tests and scripts, drafting the documents | `memory.py`, `tests/`, `README.md`, `writeup.md`, `DECISIONS.md`, `DEVLOG.md`, `agent/SETUP.md`, this file |
-| TODO: any agent used inside VS Code, or delete this row | | |
+| GitHub Copilot, agent mode, Copilot Fusion Standard | Stopping `consolidate()` storing the same lesson twice, and adding a test for it | `memory.py`, `tests/test_memory.py` |
 
-I mostly used chat assistants: they gave me code, and I put it in the project and ran it.
+I mostly used chat assistants: they gave me code, and I put it in the project and ran it. For the duplicate lessons fix, I used Copilot's agent mode, which edited the files and ran the tests itself.
 
 **How I split the work before handing it to the agent:**
 One piece at a time: retrieval, then the diary functions, then changing doors and conflicts, then lessons. Tests, numbers and documents came after the code.

@@ -29,9 +29,9 @@ Objects seen through doorways count as visible. Notes below 4 points are dropped
 
 ## Results
 
-All eight demos run, and I checked them with ten tests of my own. They cover a door that changes three times, an empty diary, a missing doorway and old notes that disagree.
+All eight demos run, and I checked them with eleven tests. They cover a door that changes three times, an empty diary, a missing doorway and old notes that disagree.
 
-For retrieval, I decided which note should come first for each question, then counted how often it did. `tests/evaluate.py` produces these numbers.
+For retrieval, each question has one note that should come first, and the score counts how often it does. Claude suggested the first ten of my questions and their expected notes. I chose the eleventh. `tests/evaluate.py` produces these numbers.
 
 | Questions | With cutoff | Without cutoff |
 |---|---|---|
@@ -53,6 +53,8 @@ Without the cutoff, one question in each set goes wrong: the kit's garage and my
 **3. Two sides of one door (not fixed).** *Input:* go north from L1 to L4, then find L4's south door locked. *Did:* says L1's north door is open and L4's south door is locked. *Should:* know it is one door, now locked. *Why:* doors are stored by room and direction, and nothing links the two sides.
 
 There is also a weak-match problem. On a balcony with a plant, `exp_001` gets 5 points from one shared object and the same mission, although nothing useful is known about balconies.
+
+I also fixed a storage bug: calling `consolidate()` twice stored the same lesson twice. I asked Copilot's agent mode to fix only that function and add a test. It now skips lessons that are already stored.
 
 ## What I would try next
 

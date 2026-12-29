@@ -24,10 +24,9 @@ show("2. The same door from its other side",
       for b in doors(mem, "L1", "N") + doors(mem, "L4", "S")],
      "know this is one door, and that it is locked now")
 
-# 3. Running consolidate() again stores the same lesson again.
-mem = new_memory()
-mem.consolidate()
-mem.consolidate()
-show("3. Making lessons twice",
-     f"stores {len(mem.beliefs)} beliefs",
-     "store 1 lesson")
+# 3. One shared object plus the same mission is enough to match.
+found = new_memory().retrieve({
+    "location_type": "balcony", "visible": ["plant"], "mission": "find cup"})
+show("3. A balcony, which no old note is about",
+     f"returns {[(note['id'], score) for note, score in found]}",
+     "return nothing, because no note is about balconies")

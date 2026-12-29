@@ -2319,7 +2319,7 @@ Example from your chats
 
 Before:
 
-C:\Users\Kashvi\Desktop\Curio_Recruitment_Kit
+C:\Users\[REDACTED]\Desktop\Curio_Recruitment_Kit
 
 After:
 
@@ -2330,7 +2330,7 @@ Why you need it: your GitHub repo is public, so anyone can read your chat logs. 
 What to replace
 
 Email addresses
-Names in the chats, including Vivaan's
+Names in the chats, including [REDACTED]'s
 Usernames in folder paths, such as the part after Users
 Passwords, keys or phone numbers, if there are any
 
@@ -2344,7 +2344,7 @@ Type what to find, such as the email address, in the top box.
 Type [REDACTED] in the bottom box.
 Click the Replace All icon at the end of the bottom box, then save.
 
-Repeat for each name, email and username, in every log file. Only do this in the log files, because your README and write-up need Kashvi's name.
+Repeat for each name, email and username, in every log file. Only do this in the log files, because your README and write-up need [REDACTED]'s name.
 
 Have you pasted all the chats in? Once they're cleaned, tell me before you upload and I'll help you check them.
 
@@ -2356,13 +2356,13 @@ All six chats are uploaded, and they look complete, including the code for retri
 
 What went wrong
 "Replace All" also changed three files outside the logs. The README and write-up now say [REDACTED] Pareek, and the download link in SETUP.md is broken.
-"Vivaan" still appears on two lines of claude.md.
+"[REDACTED]" still appears on two lines of claude.md.
 Fix both
 
 Run these one at a time in the terminal, from the main folder:
 
 git checkout daa2b71 -- README.md writeup.md agent/SETUP.md
-sed -i '' 's/Vivaan/[REDACTED]/g' agent/logs/claude.md
+sed -i '' 's/[REDACTED]/[REDACTED]/g' agent/logs/claude.md
 git status --short
 The first line brings back the correct versions of those three files from your previous upload.
 The second replaces the name in that one log only.
@@ -2631,15 +2631,15 @@ For a cleaner look in the video, press Cmd + Shift + V to show it as a formatted
 
 If your main README.md really does have chats in it, don't push. Tell me, and I'll help you restore it.
 
-aadiiiiix18@Vivaans-MacBook-Air Curio_Recruitment_Kit 3 % pyth
+[REDACTED]@[REDACTED]s-MacBook-Air Curio_Recruitment_Kit 3 % pyth
 on3 tests/evaluate.py
-  File "/Users/aadiiiiix18/Downloads/Curio_Recruitment_Kit 3/tests/evaluate.py", line 1
+  File "/Users/[REDACTED]/Downloads/Curio_Recruitment_Kit 3/tests/evaluate.py", line 1
     q"""Measures retrieval, with and without the score cutoff.
      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 SyntaxError: invalid syntax
-aadiiiiix18@Vivaans-MacBook-Air Curio_Recruitment_Kit 3 % pyth
+[REDACTED]@[REDACTED]s-MacBook-Air Curio_Recruitment_Kit 3 % pyth
 on3 tests/evaluate.py
-  File "/Users/aadiiiiix18/Downloads/Curio_Recruitment_Kit 3/tests/evaluate.py", line 1
+  File "/Users/[REDACTED]/Downloads/Curio_Recruitment_Kit 3/tests/evaluate.py", line 1
 
 A stray q got typed at the very start of evaluate.py. Nothing else in the error points to a problem.
 
@@ -2918,7 +2918,7 @@ git push
 
 5. Submit. Open the form in Curio's recruitment announcement, and paste:
 
-https://github.com/aadiiiiix18/curio_r1_memory_kashvi
+https://github.com/[REDACTED]/curio_r1_memory_kashvi
 
 Take a screenshot of the confirmation.
 

@@ -18,7 +18,7 @@ python3 -m pytest tests
 ```
 
 ## Agent instructions and config
-I used no rules or config files. My instructions were the messages in the logs. TODO: check this is true, including any custom instructions in ChatGPT or Claude.
+I used no rules files, config files or custom instructions. My instructions were the messages in the logs.
 NONE
 ## Logs
 Raw chats are in `agent/logs/`. Personal details are replaced with `[REDACTED]`.

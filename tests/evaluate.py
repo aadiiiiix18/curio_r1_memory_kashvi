@@ -36,6 +36,7 @@ OWN = [
     ("kitchen glimpse", ask("hallway", ["doorway"], "find cup",
                             {"W": ["fridge", "stove"]}), "exp_002"),
     ("balcony with plant", ask("balcony", ["plant"], "find cup"), None),
+    ("green cup on shelf", ask("dining_room", ["shelf", "cup"], "find cup next to saucer"), "exp_013"),
 ]
 
 

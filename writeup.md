@@ -36,9 +36,9 @@ For retrieval, I decided which note should come first for each question, then co
 | Questions | With cutoff | Without cutoff |
 |---|---|---|
 | Kit (5) | 5/5 | 4/5 |
-| My own (10) | 8/10 | 7/10 |
+| My own (11) | 9/11 | 8/11 |
 
-These are small sets, so one question moves my own score by 10 points. Six of my ten questions closely resemble a note in the kit. The hard ones show more.
+These are small sets, so one question moves my own score by about 9 points. Seven of my eleven questions closely resemble a note in the kit. The hard ones show more.
 
 ## Ablation: removing the cutoff
 
@@ -46,7 +46,7 @@ Without the cutoff, one question in each set goes wrong: the kit's garage and my
 
 ## Failures
 
-**1. Kitchen seen through a doorway (fixed).** *Input:* a hallway, with a fridge and stove visible to the west. *Did:* returned `exp_001`, about going north. *Should:* return `exp_002`, about a fridge and stove to the west. *Why:* `retrieve()` ignored things seen through doorways. *Fix:* count them as visible. My score rose from 7/10 to 8/10. `get_context()` still doesn't pass them on.
+**1. Kitchen seen through a doorway (fixed).** *Input:* a hallway, with a fridge and stove visible to the west. *Did:* returned `exp_001`, about going north. *Should:* return `exp_002`, about a fridge and stove to the west. *Why:* `retrieve()` ignored things seen through doorways. *Fix:* count them as visible. My score rose from 7/10 to 8/10 on the ten questions I had then. `get_context()` still doesn't pass them on.
 
 **2. Corridor and hallway (not fixed).** *Input:* a corridor with a plant. *Did:* returned `exp_017`, with 6 points. *Should:* return `exp_001`, the hallway note with a plant, which got 5. *Why:* rooms are compared as exact text, so similar words score nothing.
 

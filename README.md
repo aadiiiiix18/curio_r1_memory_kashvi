@@ -40,7 +40,7 @@ python3 tests/failures.py
 | Questions | With cutoff | Without cutoff |
 |---|---|---|
 | Kit (5) | 5/5 | 4/5 |
-| My own (10) | 8/10 | 7/10 |
+| My own (11) | 9/11 | 8/11 |
 
 A question is correct when the first note returned is the expected one, or when nothing is returned and nothing was expected.
 

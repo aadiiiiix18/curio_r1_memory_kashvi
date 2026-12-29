@@ -18,6 +18,6 @@ TODO: these are facts from the files, chats and commits. Rewrite them in your ow
 - Next: tests.
 
 ## 2026-12-29
-- Did: added ten tests, the accuracy script, the ablation and failure examples. Made `retrieve()` use things seen through doorways, which took my score from 7/10 to 8/10.
+- Did: added ten tests, the accuracy script, the ablation and failure examples. Made `retrieve()` use things seen through doorways, which took my score from 7/10 to 8/10. Added an eleventh question about the green cup, which passed, so the score is now 9/11.
 - Broke / got stuck on: pasted two lines with the wrong spacing, which stopped `memory.py` running. Fixed it and ran the tests again.
 - Next: TODO

@@ -1097,7 +1097,7 @@ nothing to commit
 No such remote: 'origin'
 re-init: ignored --initial-branch=main
 
-Check the email first. The name is [REDACTED]'s, but the email is Vivaan's. It will be publicly visible on every commit, and GitHub may show the work under Vivaan's account. Curio wants individual work, so this could confuse reviewers. If [REDACTED] is the one submitting, put [REDACTED]'s email in the second line. It should also be an email added to the GitHub account that owns this repo.
+Check the email first. The name is [REDACTED]'s, but the email is [REDACTED]'s. It will be publicly visible on every commit, and GitHub may show the work under [REDACTED]'s account. Curio wants individual work, so this could confuse reviewers. If [REDACTED] is the one submitting, put [REDACTED]'s email in the second line. It should also be an email added to the GitHub account that owns this repo.
 
 When you push, sign in as [REDACTED], because that account owns the repo. If you're signed in to a different account, you'll see Permission denied or 403.
 
@@ -1931,7 +1931,7 @@ Press Cmd + Shift + F and search agent/logs for each of these:
 
 @gmail.com
 [REDACTED]
-[REDACTED]'s and Vivaan's names, and the GitHub username
+[REDACTED]'s and [REDACTED]'s names, and the GitHub username
 
 Replace personal details with [REDACTED]. If a repo link contains the username, replace just that part. Then run:
 

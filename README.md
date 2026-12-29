@@ -1,52 +1,71 @@
-# Curio recruitment kit
+# Curio Round 1: Memory
 
-Everything you need for Round 1. Needs Python 3.10+ and Pillow only. The tasks PDF has the full brief.
+**Track:** 01, Memory
+**Name:** Kashvi Pareek
+**Python:** 3.10 or newer
+**Screen recording:** TODO: paste the video link
+
+A memory for a robot exploring a house. It keeps notes from earlier houses apart from what happened in this run, and shows both when they disagree.
+
+## Install
+
+Run from the main folder:
 
 ```bash
-python -m pip install -r requirements.txt   # Pillow; add networkx yourself if you want it
-python smoke_test.py                         # checks the kit runs on your machine
-python run_agent.py --agent example_agents/keyboard_agent.py   # play the practice house yourself
-python run_agent.py --agent example_agents/random_agent.py     # a random baseline
+python3 -m pip install -r requirements.txt
 ```
 
-## What is here
-| path | for |
+On Windows, use `python` in place of `python3`.
+
+## Run the demos
+
+```bash
+cd round1/track1_memory
+python3 starter/run_demos.py
+cd ../..
+```
+
+This writes eight files to `round1/track1_memory/outputs/`.
+
+## Run the tests and the numbers
+
+Run from the main folder:
+
+```bash
+python3 -m pytest tests
+python3 tests/evaluate.py
+python3 tests/failures.py
+```
+
+| Questions | With cutoff | Without cutoff |
+|---|---|---|
+| Kit (5) | 5/5 | 4/5 |
+| My own (10) | 8/10 | 7/10 |
+
+A question is correct when the first note returned is the expected one, or when nothing is returned and nothing was expected.
+
+## Where things are
+
+| Path | What it is |
 |---|---|
-| `docs/interface_contract.md` | The formats every component shares. **Read this first.** |
-| `round1/track1_memory/` | `prior_experiences.json`, two current-run logs, `test_situations.json`, `starter/` |
-| `round1/track2_decision/` | `scenarios.json` (7 required + 4 stretch), `prior_experiences.json`, `starter/` |
-| `round1/track3_spatial/` | `observations.jsonl` (23 observations from a hidden house) + images, `starter/` |
-| `round1/common/` | Standard demo output format used by every `starter/run_demos.py` |
-| `curio_env/` | The simulated house world and fake vision. Optional in Round 1, handy for extra tests. |
-| `layouts/practice.json` | A practice house for the simulator. |
-| `run_agent.py` | Runs any agent and writes `runs/<name>/log.jsonl`, images and evidence. |
-| `AI_USE_TEMPLATE.md`, `DEVLOG_TEMPLATE.md`, `DECISIONS_TEMPLATE.md`, `agent/` | Templates for the Round 1 submission. |
+| `round1/track1_memory/starter/memory.py` | The memory |
+| `round1/track1_memory/outputs/` | Demo results |
+| `tests/` | My scenarios, accuracy script and failure examples |
+| `writeup.md` | Design, results and failures |
+| `DEVLOG.md`, `DECISIONS.md`, `AI_USE.md` | Records of the work |
+| `agent/` | AI setup and raw logs |
+| `KIT_README.md` | The kit's original README |
 
-**Don't read `layouts/*.json` from your agent.** That is the hidden map. Your agent may only use what
-`env.reset()`, `env.step()` and `FakeVision.detect()` return.
+## Interface changes
 
-## Round 1 starters
-```bash
-cd round1/track1_memory && python starter/run_demos.py    # writes outputs/demo_*.json
-```
-Every demo starts as `not_implemented`. Make them all `ok`.
+- `Belief.kind` also uses `door` and `observation`, besides the kit's `inferred`.
+- Current-run sources are written `current_run_step_4`, not `step:4`.
+- `get_context()["prior"]` lists each note's `id` and `score`, not the whole note.
+- `retrieve()` has an extra optional argument, `cutoff`.
 
-## Round 1 submission checklist
-AI use is required. Submit one GitHub repository named `curio_r1_<track>_<yourname>` with its full
-commit history. The tasks PDF (pages 09-11) explains each item.
+## What is incomplete
 
-- [ ] Code, inputs and `outputs/demo_*.json`
-- [ ] `tests/`: your own scenarios and the script that computes your numbers
-- [ ] `README.md` with run commands and a link to your screen recording
-- [ ] `writeup.md` or `writeup.pdf`: design, results, ablation, three failures, what next
-- [ ] `DEVLOG.md` and `DECISIONS.md`
-- [ ] `agent/SETUP.md`, `agent/logs/`, and the agent's instruction and config files
-- [ ] `AI_USE.md`
-
-## Track 3 data, quick look
-```python
-import json
-obs = [json.loads(l) for l in open("round1/track3_spatial/observations.jsonl")]
-print(obs[0]["location_id"], obs[0]["pose"], [d["label"] for d in obs[0]["detections"]])
-```
-Things change during the sequence. Notice them.
+- Rooms are matched by exact name, so "corridor" and "hallway" don't match.
+- Each side of a door is remembered separately.
+- `get_context()` doesn't pass on things seen through doorways. `retrieve()` can use them.
+- Calling `consolidate()` twice stores the same lesson twice.

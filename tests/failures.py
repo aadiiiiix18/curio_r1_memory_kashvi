@@ -8,13 +8,12 @@ def show(title, does, should):
     print(f"\n{title}\n  does:   {does}\n  should: {should}")
 
 
-# 1. Rooms seen through a doorway are ignored by retrieve().
+# 1. Room names must match exactly.
 found = new_memory().retrieve({
-    "location_type": "hallway", "visible": ["doorway"], "mission": "find cup",
-    "glimpses": {"W": ["fridge", "stove"]}})
-show("1. Kitchen seen through a doorway",
-     f"returns {[note['id'] for note, score in found]}",
-     "put exp_002 first, the note about a fridge and stove to the west")
+    "location_type": "corridor", "visible": ["plant"], "mission": "find cup"})
+show("1. A corridor that is really a hallway",
+     f"returns {[(note['id'], score) for note, score in found]}",
+     "put exp_001 first, the hallway note with a plant")
 
 # 2. Each side of a door is remembered separately.
 mem = new_memory()

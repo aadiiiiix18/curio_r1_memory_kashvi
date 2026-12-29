@@ -30,7 +30,7 @@ class Memory:
         self.beliefs = []     # Belief objects, built from events and consolidation
 
     # ------------------------------------------------------------ prior layer
-    def retrieve(self, situation, k=3):
+    def retrieve(self, situation, k=3, cutoff=4):
         """Return up to k relevant prior experiences as [(experience, score), ...].
         Return [] when nothing is relevant (test q5_unknown)."""
         scored = []
@@ -61,7 +61,8 @@ class Memory:
             tags = set(experience.get("tags", []))
             score += len(tags & new_visible)
 
-            if score >= 4:
+            # Drop weak matches. The ablation runs with cutoff=0.
+            if score >= cutoff:
                 scored.append((experience, score))
 
         scored.sort(key=lambda item: item[1], reverse=True)

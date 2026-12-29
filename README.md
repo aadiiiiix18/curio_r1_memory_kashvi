@@ -1,7 +1,7 @@
 # Curio Round 1: Memory
 
 **Track:** 01, Memory
-**Name:** Kashvi Pareek
+**Name:** [REDACTED] Pareek
 **Python:** 3.10 or newer
 **Screen recording:** TODO: paste the video link
 

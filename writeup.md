@@ -1,6 +1,6 @@
 # Curio Memory: write-up
 
-Kashvi Pareek, Round 1, Track 01
+[REDACTED] Pareek, Round 1, Track 01
 
 ## The problem
 

@@ -4,8 +4,8 @@ TODO: read each entry. Change any reason that isn't yours, then delete this line
 
 ## Which track
 - Chose: Memory.
-- Why: TODO: your own reason.
-- Considered and rejected: Decision and Spatial. TODO: why not?
+- Why: I was curious how a robot could use past experience to make sense of a new situation. It also suited what I know: I could build it with Python lists, dictionaries and classes, and check the results by hand.
+- Considered and rejected: Spatial, because it relies on graphs, which I haven't studied much yet. Decision, because I didn't know enough about AI agents. I preferred to finish one track well in the time given.
 
 ## How to rank old notes
 - Chose: points for room type, shared objects, mission and tags.

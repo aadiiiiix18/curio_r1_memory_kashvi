@@ -4,7 +4,7 @@ TODO: check that every line is true for you, then delete this line.
 
 | agent and model | what I used it for | which files / parts |
 |---|---|---|
-| ChatGPT (TODO: model) | Setup help, and the first version of the memory functions, which I pasted in and ran | `memory.py` |
+| ChatGPT 6 | Setup help, and the first version of the memory functions, which I pasted in and ran | `memory.py` |
 | Claude Opus 5.6 | Explaining the brief, a practice course, reviewing and fixing the code, writing the tests and scripts, drafting the documents | `memory.py`, `tests/`, `README.md`, `writeup.md`, `DECISIONS.md`, this file |
 | TODO: any agent used inside VS Code, or delete this row | | |
 
@@ -21,5 +21,4 @@ Claude also got one wrong. A command it gave me joined two lines of `.gitignore`
 **One part I wrote or rewrote fully myself, and why:**
 TODO: this must be true. If there isn't one yet, write one more test or question yourself, then describe it here.
 
-**Missing logs:**
-TODO: say here if any part of your ChatGPT chats couldn't be recovered. Otherwise delete this.
+

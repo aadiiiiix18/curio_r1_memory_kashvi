@@ -4,7 +4,7 @@ TODO: these are facts from the files, chats and commits. Rewrite them in your ow
 
 ## 2026-12-24
 - Did: read the brief and the kit with Claude, and chose the Memory track.
-- Broke / got stuck on: TODO
+- Broke / got stuck on: the amount of data in the kit was confusing at first. It became clearer once I started working with the files.
 - Next: set up Python and start `retrieve()`.
 
 ## 2026-12-27

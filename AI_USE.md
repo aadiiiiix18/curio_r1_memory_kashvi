@@ -1,6 +1,6 @@
 # AI use
 
-TODO: check that every line is true for you, then delete this line.
+
 
 | agent and model | what I used it for | which files / parts |
 |---|---|---|

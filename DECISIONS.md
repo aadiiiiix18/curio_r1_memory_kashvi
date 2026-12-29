@@ -1,6 +1,6 @@
 # Decisions
 
-TODO: read each entry. Change any reason that isn't yours, then delete this line.
+
 
 ## Which track
 - Chose: Memory.

@@ -90,3 +90,17 @@ def test_lesson_keeps_counterexample():
     lesson = new_memory().consolidate()[0]
     assert lesson.counterexamples == ["exp_009"]
     assert lesson.confidence < 1
+
+
+def test_consolidating_twice_does_not_store_duplicate_lessons():
+    mem = new_memory()
+    first = mem.consolidate()
+    second = mem.consolidate()
+
+    assert len(first) == 1
+    assert second == first
+    stored = [
+        belief for belief in mem.beliefs
+        if belief.source == "consolidated_prior_experiences"
+    ]
+    assert stored == first

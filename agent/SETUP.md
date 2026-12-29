@@ -10,7 +10,7 @@
 From a fresh clone:
 
 ```bash
-git clone https://github.com/aadiiiiix18/curio_r1_memory_kashvi.git
+git clone https://github.com/[REDACTED]/curio_r1_memory_kashvi.git
 cd curio_r1_memory_kashvi
 python3 -m pip install -r requirements.txt
 python3 smoke_test.py

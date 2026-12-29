@@ -294,6 +294,11 @@ class Memory:
     
     def consolidate(self, min_support=2):
         groups = {}
+        stored_lessons = {
+            (belief.source, belief.fact)
+            for belief in self.beliefs
+            if belief.source == "consolidated_prior_experiences"
+        }
 
         # Group similar prior experiences.
         for exp in self.prior:
@@ -371,7 +376,14 @@ class Memory:
 
             consolidated.append(belief)
 
-        self.beliefs.extend(consolidated)
+        new_lessons = []
+        for belief in consolidated:
+            key = (belief.source, belief.fact)
+            if key not in stored_lessons:
+                new_lessons.append(belief)
+                stored_lessons.add(key)
+
+        self.beliefs.extend(new_lessons)
         return consolidated
 
 
